@@ -13,5 +13,7 @@ login_manager = LoginManager(app)
 login_manager.login_view = 'login'
 login_manager.login_message_category = 'info'
 
+from orders.supplier_api import supplier_api_bp
+app.register_blueprint(supplier_api_bp)
 from orders import routes
 from orders import orderapi

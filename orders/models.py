@@ -41,3 +41,24 @@ class Products(db.Model):
     barcode = db.Column(db.String(80),nullable=False , unique=True)
     quantity = db.Column(db.Integer,nullable=False)
     price = db.Column(db.String(80),nullable=False)
+
+
+# Add this at the bottom of orders/models.py
+from orders import db
+
+class Supplier(db.Model):
+    __tablename__ = 'suppliers'
+    
+    id = db.Column(db.Integer, primary_key=True)
+    name = db.Column(db.String(100), nullable=False)
+    email = db.Column(db.String(120), nullable=False)
+    company = db.Column(db.String(100), nullable=False)
+
+    def to_dict(self):
+        """Helper method to easily convert database rows into JSON format"""
+        return {
+            "id": self.id,
+            "name": self.name,
+            "email": self.email,
+            "company": self.company
+        }
