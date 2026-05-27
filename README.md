@@ -1,42 +1,22 @@
-# Online-Inventory-Management-Software
-Online Inventory Management Software using python3.6 (flask) and ajax 
+Added Feature: Suppliers Management REST API
 
+As part of the final project requirements, a headless, decoupled **Suppliers Management REST API** was built and integrated into this inventory management system. This feature operates via a custom Flask Blueprint (`orders/supplier_api.py`) and interfaces with a new relational database entity (`Supplier` in `orders/models.py`).
 
-to run this application you have to :
+ API Endpoint Specifications
 
-1 > create a virtual environment in python and run 
-pip3 install -r requirements.txt
+All requests and responses use **JSON** format only.
 
-2 > to start the project type >
+| HTTP Method | Endpoint | Description | Success Code | Error Code(s) |
+| :--- | :--- | :--- | :--- | :--- |
+| **GET** | `/api/suppliers` | Fetches all registered system suppliers | `200 OK` | N/A |
+| **GET** | `/api/suppliers/<id>` | Fetches a single supplier profile by ID | `200 OK` | `404 Not Found` |
+| **POST** | `/api/suppliers` | Registers a new supplier (requires validation) | `201 Created` | `400 Bad Request` |
+| **PUT** | `/api/suppliers/<id>` | Updates an existing supplier's details | `200 OK` | `404 Not Found` |
+| **DELETE** | `/api/suppliers/<id>` | Permanently removes a supplier record | `200 OK` | `404 Not Found` |
 
-python3.6 run.py 
+### 🧪 How to Execute the Unit Test Suite
 
-3> open your browser and type 
-http://0.0.0.0:5000/
+This feature is backed by an automated testing suite that uses an isolated, in-memory SQLite setup to ensure database integrity. To execute the tests and measure statement coverage metrics, open your active terminal and run:
 
-login page
-
-![login](https://user-images.githubusercontent.com/33250522/66852816-709fc900-ef9b-11e9-907f-0fb76503497f.png)
-
-register page
-
-![register](https://user-images.githubusercontent.com/33250522/66852935-bceb0900-ef9b-11e9-8c41-89fc2a1c32ae.png)
-
-dashboard page
-
-![Screenshot from 2019-10-15 22-26-20](https://user-images.githubusercontent.com/33250522/66853001-eb68e400-ef9b-11e9-85b7-6bd46eb2878a.png)
-
-make order 
-
-
-![Screenshot from 2019-10-15 22-25-16](https://user-images.githubusercontent.com/33250522/66853079-15baa180-ef9c-11e9-8ed9-e846e20a2e3f.png)
-
-
-manage orders 
-
-![Screenshot from 2019-10-15 22-26-53](https://user-images.githubusercontent.com/33250522/66853114-2834db00-ef9c-11e9-937a-c4fad97ace81.png)
-
-add product and manage products 
-
-
-![Screenshot from 2019-10-15 22-26-35](https://user-images.githubusercontent.com/33250522/66853182-48fd3080-ef9c-11e9-9485-515aee19f5b7.png)
+```bash
+pytest --cov=orders/supplier_api tests
